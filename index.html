@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stringpilot · Game localization QA</title><meta name="description" content="Preview and fix localized game strings. Check placeholders, numbers, glossary terms and button fit locally, with optional AI Connect review."><link rel="stylesheet" href="style.css"><link rel="icon" href="mark.svg"></head>
+<body>
+<header><div class="wrap bar"><div class="brand"><img src="mark.svg" width="34" height="34" alt="">Stringpilot</div><div class="row"><button class="quiet" id="help">How it works</button><button id="export"><svg viewBox="0 0 24 24"><path d="M5 16v4h14v-4M12 3v12m-5-5 5 5 5-5"/></svg>Export<span class="wide"> report</span></button></div></div></header>
+<main class="wrap">
+<div class="intro bar"><div><div class="kicker">STARFALL &nbsp; / &nbsp; DAILY REWARDS</div><h1>Localization review</h1></div><div class="languages row"><span>English</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg><select aria-label="Target language" id="locale"><option value="pt-BR">Portuguese (Brazil)</option><option value="es-MX">Spanish (Mexico)</option><option value="id-ID">Indonesian</option></select></div></div>
+<div class="grid">
+<aside class="panel">
+<div class="qhead"><div class="bar"><h2>String queue</h2><span class="muted" id="count"></span></div><div class="track"><div id="progress"></div></div><div class="row" id="tabs"><button id="all">All</button><button id="flag">Flagged</button><button id="pass">Passed</button></div></div>
+<div id="queue"></div>
+<div class="reset"><button class="quiet" id="reset"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg>Reset sample</button></div></aside>
+<section class="panel work">
+<div class="previewBar bar"><div class="row"><h2>Game preview</h2></div><div class="row sizes" id="sizes" aria-label="Simulated viewport width"><button data-w="320">320</button><button data-w="375">375</button><button data-w="430">430</button><span>px</span></div></div>
+<div id="scene"><div id="frame"><div id="game"><span id="caption"></span></div></div></div>
+<div class="bar ruler"><span id="budget"></span><span id="fit"></span></div>
+<div class="edit">
+<div class="bar"><label for="target" id="key"></label><button class="quiet" id="undo">Undo edit</button></div>
+<div id="source"></div>
+<textarea id="target" maxlength="300" spellcheck="false" rows="2" aria-label="Translation"></textarea>
+<div id="checks" aria-live="polite"></div>
+<div id="hint" class="bar"><div><div class="mini">Suggested fix</div><strong id="suggest"></strong></div><button id="apply">Apply fix</button></div>
+<div class="bar actions"><button class="ai" id="review"><svg viewBox="0 0 24 24"><path d="M10 4q0 8 8 8-8 0-8 8 0-8-8-8 8 0 8-8ZM19 2v6m-3-3h6"/></svg>AI review</button><button id="next" class="solid">Next flagged</button></div>
+</div>
+</section></div>
+<footer class="bar"><span>Fictional game data · Edits stay in this tab</span><a href="https://github.com/tensorpass/aiconnect" target="_blank" rel="noopener">Built with AI Connect</a></footer>
+</main>
+<dialog id="about"><form method="dialog"><button class="x" aria-label="Close">×</button></form><div class="kicker">STRINGPILOT</div><h2>Review a reward screen</h2>
+<p>Try the first Portuguese button. The translation drops the reward count and can clip on a narrow screen. Apply the suggested fix, then compare widths.</p>
+<h3>What runs locally?</h3><p>Six sample strings per language. The checks compare brace tokens, literal numbers, selected glossary terms and rendered text width. The preview substitutes 120 for {count} and Nova for {player}. Widths model a single-line game control in your browser. These checks cannot guarantee translation quality.</p>
+<h3>Where does AI help?</h3><p>Use AI review for a more natural alternative. A scripted example runs through the SDK locally. For a live suggestion, approve this site in AI Wallet and send one string using your plan. You can inspect the data and disconnect here. Never paste confidential text.</p>
+<p>Export a JSON snapshot of the selected language and width before leaving. Reloading clears edits.</p>
+<div class="row"><a href="integration.txt" target="_blank">SDK integration</a><a href="vendor/AI-Connect-LICENSE.txt" target="_blank">License</a><a href="vendor/AI-Connect-NOTICE.txt" target="_blank">Notice</a></div></dialog>
+<dialog id="modal"><form method="dialog"><button class="x" aria-label="Close review">×</button></form><div class="kicker">TENSORPASS AI CONNECT</div><h2>Review one string</h2><p id="brief"></p><details><summary>Inspect the data for this review</summary><pre id="payload"></pre></details>
+<div class="box"><h3>Local example</h3><p>A scripted response through the SDK. No account or credits needed.</p><button id="example">Try example</button></div>
+<div class="box"><h3>Use your AI Wallet</h3><p>Connecting approves this site. Sending uses your AI plan or credits. Only the selected string, its context and editing instructions go to the model. This page receives the reply.</p>
+<div id="status" role="status"></div><div class="row wraprow"><button id="connect">Connect wallet</button><a id="install" href="https://tensorpass.app/wallet" rel="noopener" target="_blank" hidden>Get AI Wallet</a><button class="solid" id="send" hidden>Send one string</button><button id="stop" hidden>Stop review</button><button id="disconnect" hidden>Disconnect site</button></div><p class="small">Stop ends this request. Disconnect removes this site’s approval.</p></div>
+<div id="result" aria-live="polite"></div><button class="solid" id="accept" hidden>Use suggestion</button></dialog>
+<dialog id="resetBox"><h2>Reset this language?</h2><p>Your edits in the selected language will be lost. Other languages will stay as they are.</p><form method="dialog" class="row"><button>Cancel</button><button id="confirm" class="solid">Reset sample</button></form></dialog>
+<script type="module" src="app.js"></script></body></html>
